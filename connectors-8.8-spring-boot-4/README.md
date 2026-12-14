@@ -3,8 +3,9 @@
 This example runs `spring-boot-starter-camunda-connectors` 8.8 on Spring Boot 4.
 
 Camunda 8.8 has no Spring Boot 4 variant of the connectors starter. The starter uses the
-Spring Boot 3 Camunda starter and the Spring Boot 3 actuator API. Thus, it does not start on
-Spring Boot 4. This example shows a workaround for an app that runs **outbound connectors only**.
+Spring Boot 3 Camunda starter and the Spring Boot 3 actuator API. For these reasons, the starter
+does not start on Spring Boot 4. This example shows a workaround for an app that runs
+**outbound connectors only**.
 
 > [!IMPORTANT]
 > This is a community workaround. Camunda does not support this configuration.
@@ -28,9 +29,9 @@ Spring Boot 4. This example shows a workaround for an app that runs **outbound c
    `io.camunda.connector.runtime.ConnectorsObservabilityAutoConfiguration`.
    Its health indicators use the Spring Boot 3 actuator API.
 4. Add [ConnectorsSpringBoot4Workaround](src/main/java/com/example/connectors/ConnectorsSpringBoot4Workaround.java).
-   On Spring Boot 4, the order of the auto-configurations changes. Then two beans named
-   `camundaJsonMapper` collide. This class declares the bean that the connectors starter
-   registers on Spring Boot 3.
+   On Spring Boot 4, the order of the auto-configurations changes. Then two starters register
+   a bean with the name `camundaJsonMapper`, and the app does not start. This class declares
+   the bean that the connectors starter registers on Spring Boot 3.
 5. Disable inbound connectors. Set `camunda.connector.polling.enabled=false` and
    `camunda.connector.webhook.enabled=false`. See [Limitations](#limitations).
 6. Optional: add [ZeebeHealthIndicator](src/main/java/com/example/connectors/ZeebeHealthIndicator.java).
@@ -39,7 +40,9 @@ Spring Boot 4. This example shows a workaround for an app that runs **outbound c
 ## Limitations
 
 - The workaround supports outbound connectors only. We did not test webhooks on Spring Boot 4.
-  Tomcat 11 keeps the case of header names. Spring MVC uses Jackson 3.
+  Spring Boot 4 has two changes that can affect webhooks:
+  - Tomcat 11 keeps the case of header names. The 8.8 webhook expressions expect lower case.
+  - Spring MVC uses Jackson 3. The 8.8 connectors use Jackson 2.
 - The `ProcessDefinitionImportHealthIndicator` and the context-aware Logback metrics of the
   connectors starter are not available.
 
