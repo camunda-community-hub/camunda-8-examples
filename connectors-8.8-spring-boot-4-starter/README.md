@@ -3,11 +3,6 @@
 This example runs a Connectors 8.8 app on Spring Boot 4.1. It uses
 `spring-boot-4-starter-camunda-connectors`, the Spring Boot 4 variant of the connectors starter.
 
-> [!IMPORTANT]
-> `spring-boot-4-starter-camunda-connectors` is not released yet. This example uses
-> `8.8.0-SNAPSHOT` from the connectors snapshot repository. When the starter is released, set
-> `version.connectors` in [pom.xml](pom.xml) to the release version. Then remove the repository.
-
 This example uses Spring Boot 4.1, because of the support windows:
 
 - Open-source support for Spring Boot 4.0 ends in December 2026.
@@ -22,8 +17,8 @@ CI also tests it on Spring Boot 4.1.
 | Component                                   | Version          |
 |---------------------------------------------|------------------|
 | Spring Boot                                 | 4.1.3            |
-| `spring-boot-4-starter-camunda-connectors`  | 8.8.0-SNAPSHOT   |
-| `connector-webhook`                         | 8.8.0-SNAPSHOT   |
+| `spring-boot-4-starter-camunda-connectors`  | 8.8.33           |
+| `connector-webhook`                         | 8.8.33           |
 | Camunda 8.8 (Camunda Process Test engine)   | 8.8.49           |
 
 ## Set up your app
