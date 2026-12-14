@@ -8,12 +8,14 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 /**
- * Workaround for spring-boot-starter-camunda-connectors 8.8.x on Spring Boot 4.
+ * Workaround for spring-boot-starter-camunda-connectors 8.8 on Spring Boot 4.
  *
- * <p>On Spring Boot 4, the auto-configuration order between the connectors starter and the Camunda
- * client starter changes. Both then register a bean named "camundaJsonMapper" and startup fails.
- * This bean is the same one the connectors starter registers on Spring Boot 3. When it is declared
- * here, both auto-configurations back off.
+ * <p>On Spring Boot 4, the order of the auto-configurations changes. Then the connectors starter
+ * and the Camunda client starter both register a bean named "camundaJsonMapper". The application
+ * does not start.
+ *
+ * <p>This class declares the bean that the connectors starter registers on Spring Boot 3. Then both
+ * starters do not register their own bean.
  */
 @Configuration(proxyBeanMethods = false)
 public class ConnectorsSpringBoot4Workaround {

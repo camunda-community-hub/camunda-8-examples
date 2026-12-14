@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
-/** End to end: a real Camunda engine (Testcontainers) runs a job with the custom connector. */
+/** End-to-end test. A Camunda engine in Testcontainers runs a job with the custom connector. */
 @SpringBootTest
 @CamundaSpringProcessTest
 class WorkaroundProcessTest {

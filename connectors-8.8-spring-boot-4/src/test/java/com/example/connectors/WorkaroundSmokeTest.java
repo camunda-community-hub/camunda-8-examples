@@ -27,7 +27,7 @@ class WorkaroundSmokeTest {
   void startsOnSpringBoot4WithOutboundConnectorWorker() throws Exception {
     assertThat(SpringBootVersion.getVersion()).startsWith("4.");
     assertThat(jobWorkerManager.findJobWorkerConfigByName("MY_CONNECTOR")).isPresent();
-    // No cluster is running, so the status is DOWN. Only check the component exists.
+    // No cluster runs, so the status is DOWN. Only make sure that the component exists.
     mockMvc.perform(get("/actuator/health")).andExpect(jsonPath("$.components.zeebeClient").exists());
   }
 }

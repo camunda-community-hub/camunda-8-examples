@@ -10,7 +10,7 @@ import org.springframework.boot.health.contributor.AbstractHealthIndicator;
 import org.springframework.boot.health.contributor.Health;
 import org.springframework.stereotype.Component;
 
-/** Replaces the connectors' Zeebe health indicator with the Spring Boot 4 health API. */
+/** Replaces the Zeebe health indicator of the connectors starter. Uses the Spring Boot 4 API. */
 @Component("zeebeClientHealthIndicator")
 public class ZeebeHealthIndicator extends AbstractHealthIndicator {
 
