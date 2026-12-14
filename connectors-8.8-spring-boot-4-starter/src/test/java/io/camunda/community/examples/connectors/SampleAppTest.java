@@ -46,13 +46,20 @@ class SampleAppTest {
             .startEvent()
             .serviceTask(
                 "connector",
-                t -> t.zeebeJobType("io.camunda.community.examples:sample:1").zeebeTaskHeader("resultVariable", "result"))
+                t ->
+                    t.zeebeJobType("io.camunda.community.examples:sample:1")
+                        .zeebeTaskHeader("resultVariable", "result"))
             .endEvent()
             .done();
     client.newDeployResourceCommand().addProcessModel(model, "outbound.bpmn").send().join();
 
     var instance =
-        client.newCreateInstanceCommand().bpmnProcessId("outbound-sample").latestVersion().send().join();
+        client
+            .newCreateInstanceCommand()
+            .bpmnProcessId("outbound-sample")
+            .latestVersion()
+            .send()
+            .join();
 
     assertThat(instance).isCompleted().hasVariable("result", Map.of("ok", true));
   }
@@ -107,7 +114,12 @@ class SampleAppTest {
     await()
         .atMost(Duration.ofSeconds(30))
         .pollInterval(Duration.ofSeconds(1))
-        .until(() -> JSON.readTree(get("/actuator/health/readiness")).get("status").asText().equals("UP"));
+        .until(
+            () ->
+                JSON.readTree(get("/actuator/health/readiness"))
+                    .get("status")
+                    .asText()
+                    .equals("UP"));
     var health = JSON.readTree(get("/actuator/health/readiness"));
     assertThat(health.get("components").has("zeebeClient")).isTrue();
     assertThat(health.get("components").has("processDefinitionImport")).isTrue();
