@@ -15,6 +15,7 @@
     <maven.compiler.target>21</maven.compiler.target>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <version.camunda-connectors>8.8.33</version.camunda-connectors>
+    <!-- Keep in step with the camunda-spring-boot-4-starter version that the connectors starter uses. -->
     <version.camunda>8.8.49</version.camunda>
     <version.spring-boot>4.1.3</version.spring-boot>
   </properties>

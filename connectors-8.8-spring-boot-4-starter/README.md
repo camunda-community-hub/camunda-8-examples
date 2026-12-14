@@ -9,8 +9,7 @@ This example uses Spring Boot 4.1, because of the support windows:
 - Open-source support for Spring Boot 4.1 continues after the end of the Camunda 8.8 support
   window (April 2027).
 
-The starter builds on Spring Boot 4.0 by default, the same as the 8.8 Camunda client starter.
-CI also tests it on Spring Boot 4.1.
+The starter supports Spring Boot 4.0 and 4.1.
 
 ## Versions
 
@@ -42,8 +41,8 @@ checks these items:
 
 - The app runs on Spring Boot 4.1.
 - An outbound connector job completes.
-- A webhook request starts a process instance. The request has the header `Sample`. The
-  activation condition reads it as `request.headers.sample`.
+- A webhook request starts a process instance. The request has the header `SampleHeader`.
+  The activation condition reads it in lower case as `request.headers.sampleheader`.
 - The readiness group is `UP`.
 
 ## Run the tests
@@ -52,6 +51,24 @@ You need Java 21 and Docker.
 
 ```shell
 mvn verify
+```
+
+## Run the app against a cluster
+
+The app listens on port 8085, because port 8080 is the REST port of a local Camunda cluster.
+Set the `camunda.client.*` properties for your cluster. For example, for a local cluster without
+authentication:
+
+```properties
+camunda.client.mode=self-managed
+camunda.client.grpc-address=http://localhost:26500
+camunda.client.rest-address=http://localhost:8080
+```
+
+Then start the app:
+
+```shell
+mvn spring-boot:run
 ```
 
 ## Header names in webhook expressions

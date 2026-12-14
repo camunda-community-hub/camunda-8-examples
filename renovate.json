@@ -4,5 +4,27 @@
     "config:recommended",
     ":automergeMinor",
     ":automergePatch"
+  ],
+  "packageRules": [
+    {
+      "description": "Keep the Connectors 8.8 example on Camunda 8.8.",
+      "matchFileNames": [
+        "connectors-8.8-spring-boot-4-starter/**"
+      ],
+      "matchPackageNames": [
+        "/^io\\.camunda(\\.connector)?:/"
+      ],
+      "allowedVersions": "<8.9"
+    },
+    {
+      "description": "Keep the Connectors 8.8 example on Spring Boot 4.1.",
+      "matchFileNames": [
+        "connectors-8.8-spring-boot-4-starter/**"
+      ],
+      "matchPackageNames": [
+        "/^org\\.springframework\\.boot:/"
+      ],
+      "allowedVersions": "<4.2"
+    }
   ]
 }

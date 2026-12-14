@@ -5,7 +5,6 @@ import static io.camunda.process.test.api.CamundaAssert.assertThatProcessInstanc
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import io.camunda.client.CamundaClient;
 import io.camunda.process.test.api.CamundaSpringProcessTest;
 import io.camunda.process.test.api.assertions.ProcessInstanceSelectors;
@@ -21,13 +20,15 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.SpringBootVersion;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
+import tools.jackson.databind.json.JsonMapper;
 
 /** Sanity check of the Spring Boot 4 connectors starter in a client app. */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @CamundaSpringProcessTest
 class SampleAppTest {
 
-  private static final ObjectMapper JSON = new ObjectMapper();
+  // Jackson 3, the default of Spring Boot 4.
+  private static final JsonMapper JSON = JsonMapper.builder().build();
   private static final HttpClient HTTP = HttpClient.newHttpClient();
 
   @Autowired CamundaClient client;
@@ -74,10 +75,11 @@ class SampleAppTest {
             .zeebeProperty("inbound.context", "sample")
             .zeebeProperty("inbound.shouldValidateHmac", "disabled")
             .zeebeProperty("inbound.auth.type", "NONE")
-            .zeebeProperty("activationCondition", "=request.headers.sample = \"hello\"")
+            .zeebeProperty("activationCondition", "=request.headers.sampleheader = \"hello\"")
             .zeebeProperty("resultVariable", "result")
             .zeebeProperty(
-                "resultExpression", "={key: request.body.key, header: request.headers.sample}")
+                "resultExpression",
+                "={key: request.body.key, header: request.headers.sampleheader}")
             .zeebeProperty("inbound.responseExpression", "={body: {received: true}}")
             .endEvent()
             .done();
@@ -93,7 +95,7 @@ class SampleAppTest {
         HTTP.send(
             HttpRequest.newBuilder(URI.create(url("/inbound/sample")))
                 .header("Content-Type", "application/json")
-                .header("Sample", "hello")
+                .header("SampleHeader", "hello")
                 .POST(HttpRequest.BodyPublishers.ofString("{\"key\":\"value\"}"))
                 .build(),
             HttpResponse.BodyHandlers.ofString());
@@ -118,7 +120,7 @@ class SampleAppTest {
             () ->
                 JSON.readTree(get("/actuator/health/readiness"))
                     .get("status")
-                    .asText()
+                    .asString()
                     .equals("UP"));
     var health = JSON.readTree(get("/actuator/health/readiness"));
     assertThat(health.get("components").has("zeebeClient")).isTrue();
