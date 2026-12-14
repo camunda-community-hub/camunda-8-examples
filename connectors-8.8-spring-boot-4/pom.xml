@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Reproduces the customer-side workaround: released 8.8 connectors starter on Spring Boot 4,
+     using only artifacts published to Maven Central. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>4.0.10</version>
+    <relativePath/>
+  </parent>
+
+  <groupId>io.camunda.community.examples</groupId>
+  <artifactId>connectors-8.8-spring-boot-4</artifactId>
+  <version>1.0.0</version>
+
+  <properties>
+    <java.version>21</java.version>
+    <version.connectors>8.8.32</version.connectors>
+    <version.camunda>8.8.49</version.camunda>
+  </properties>
+
+  <dependencies>
+    <!-- 1. Connectors 8.8 starter WITHOUT its Spring Boot 3 Camunda client starter -->
+    <dependency>
+      <groupId>io.camunda.connector</groupId>
+      <artifactId>spring-boot-starter-camunda-connectors</artifactId>
+      <version>${version.connectors}</version>
+      <exclusions>
+        <exclusion>
+          <groupId>io.camunda</groupId>
+          <artifactId>camunda-spring-boot-starter</artifactId>
+        </exclusion>
+      </exclusions>
+    </dependency>
+    <!-- 2. The official Spring Boot 4 Camunda client starter (same packages, Boot 4 overrides) -->
+    <dependency>
+      <groupId>io.camunda</groupId>
+      <artifactId>camunda-spring-boot-4-starter</artifactId>
+      <version>${version.camunda}</version>
+    </dependency>
+    <!-- 3. Spring Boot 4 health API, for the re-implemented health indicators -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-health</artifactId>
+    </dependency>
+
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-webmvc-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>io.camunda</groupId>
+      <artifactId>camunda-process-test-spring-boot-4</artifactId>
+      <version>${version.camunda}</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+</project>
