@@ -40,6 +40,7 @@ This repository contains standalone Maven projects (and some Python examples) th
 - **[extended-connector-runtime](extended-connector-runtime/)** - Extend connector runtime with custom FEEL functions using SPI
 - **[element-template-generation](element-template-generation/)** - Generate element templates with dynamic dropdowns and conditional properties
 - **[secret-provider-as-credentials-provider](secret-provider-as-credentials-provider/)** - Implement custom secret providers to abstract OAuth and credential management
+- **[connectors-8.8-spring-boot-4-starter](connectors-8.8-spring-boot-4-starter/)** - Run Connectors 8.8 on Spring Boot 4.1 with the Spring Boot 4 connectors starter
 
 ### User Interface & Task Management
 
