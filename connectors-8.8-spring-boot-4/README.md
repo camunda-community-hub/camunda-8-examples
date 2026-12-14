@@ -34,8 +34,15 @@ does not start on Spring Boot 4. This example shows a workaround for an app that
    the bean that the connectors starter registers on Spring Boot 3.
 5. Disable inbound connectors. Set `camunda.connector.polling.enabled=false` and
    `camunda.connector.webhook.enabled=false`. See [Limitations](#limitations).
-6. Optional: add [ZeebeHealthIndicator](src/main/java/com/example/connectors/ZeebeHealthIndicator.java).
-   It replaces the Zeebe health indicator that step 3 removes. It uses the Spring Boot 4 health API.
+6. Check your health groups, for example `management.endpoint.health.group.readiness.include`.
+   Step 3 removes the `zeebeClient` and `processDefinitionImport` health indicators. If a health
+   group includes a missing indicator, the app does not start.
+   - If a health group includes `zeebeClient`, add
+     [ZeebeHealthIndicator](src/main/java/com/example/connectors/ZeebeHealthIndicator.java).
+     It uses the Spring Boot 4 health API. As an alternative, use `camundaClient`. The Camunda
+     client starter provides this indicator.
+   - If a health group includes `processDefinitionImport`, remove it. This indicator is for
+     inbound connectors only.
 
 ## Limitations
 
@@ -43,8 +50,8 @@ does not start on Spring Boot 4. This example shows a workaround for an app that
   Spring Boot 4 has two changes that can affect webhooks:
   - Tomcat 11 keeps the case of header names. The 8.8 webhook expressions expect lower case.
   - Spring MVC uses Jackson 3. The 8.8 connectors use Jackson 2.
-- The `ProcessDefinitionImportHealthIndicator` and the context-aware Logback metrics of the
-  connectors starter are not available.
+- The Logback metrics do not have the logger name tag of the connectors starter. Spring Boot
+  registers its standard Logback metrics.
 
 ## Run the tests
 
