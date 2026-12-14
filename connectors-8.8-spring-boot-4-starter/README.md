@@ -58,9 +58,3 @@ mvn verify
 
 Use lower case for header names in webhook expressions, for example
 `request.headers.authorization`. The runtime gives all header names in lower case.
-
-## Workaround for released 8.8 versions
-
-[connectors-8.8-spring-boot-4](../connectors-8.8-spring-boot-4) shows a workaround for the
-released 8.8 connectors starter. Use the workaround only until the Spring Boot 4 starter is
-released.
