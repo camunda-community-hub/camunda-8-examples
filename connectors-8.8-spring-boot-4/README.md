@@ -13,9 +13,17 @@ does not start on Spring Boot 4. This example shows a workaround for an app that
 
 ## Tested versions
 
+This example uses Spring Boot 4.1, because of the support windows:
+
+- Open-source support for Spring Boot 4.0 ends in December 2026.
+- Open-source support for Spring Boot 4.1 continues after the end of the Camunda 8.8 support
+  window (April 2027).
+
+For this reason, Spring Boot 4.1 covers the full remaining 8.8 support window.
+
 | Component                                 | Version |
 |-------------------------------------------|---------|
-| Spring Boot                               | 4.0.10  |
+| Spring Boot                               | 4.1.3   |
 | `spring-boot-starter-camunda-connectors`  | 8.8.32  |
 | `camunda-spring-boot-4-starter`           | 8.8.49  |
 | Camunda 8.8 (Camunda Process Test engine) | 8.8.49  |
