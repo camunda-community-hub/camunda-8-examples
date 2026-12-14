@@ -6,6 +6,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       all_changed_files: ${{ steps.changed.outputs.all_changed_files }}
+      maven_dirs: ${{ steps.maven.outputs.dirs }}
     steps:
       - uses: actions/checkout@v6
       - name: Run changed-files with dir_names
@@ -23,14 +24,26 @@ jobs:
           for file in ${ALL_CHANGED_FILES}; do
             echo "$file was changed"
           done
+      # Build only the changed folders that contain a pom.xml.
+      # A change to the root README or to a non-Maven example does not start a Maven build.
+      - name: Select changed Maven folders
+        id: maven
+        env:
+          ALL_CHANGED_FILES: ${{ steps.changed.outputs.all_changed_files }}
+        run: |
+          dirs=$(jq -r '.[]' <<< "${ALL_CHANGED_FILES:-[]}" \
+            | while read -r dir; do if [ -f "$dir/pom.xml" ]; then echo "$dir"; fi; done \
+            | jq -R . | jq -cs .)
+          echo "Maven folders: $dirs"
+          echo "dirs=$dirs" >> "$GITHUB_OUTPUT"
   build-changed-examples:
     name: Build ${{ matrix.baseDir }}
     needs: determine-changes
-    if: needs.determine-changes.outputs.all_changed_files != ''
+    if: needs.determine-changes.outputs.maven_dirs != '[]'
     strategy:
       fail-fast: false
       matrix:
-        baseDir: ${{ fromJson(needs.determine-changes.outputs.all_changed_files) }}
+        baseDir: ${{ fromJson(needs.determine-changes.outputs.maven_dirs) }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
