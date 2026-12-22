@@ -8,7 +8,7 @@ jobs:
       all_changed_files: ${{ steps.changed.outputs.all_changed_files }}
       maven_dirs: ${{ steps.maven.outputs.dirs }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Run changed-files with dir_names
         id: changed
         uses: tj-actions/changed-files@24d32ffd492484c1d75e0c0b894501ddb9d30d62 # v47
@@ -46,7 +46,7 @@ jobs:
         baseDir: ${{ fromJson(needs.determine-changes.outputs.maven_dirs) }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Set up JDK
         uses: actions/setup-java@v5
         with:
@@ -61,7 +61,7 @@ jobs:
     if: contains(needs.determine-changes.outputs.all_changed_files, 'payment-example-process-application')
     runs-on: ubuntu-latest
     steps: 
-    - uses: actions/checkout@v6
+    - uses: actions/checkout@v7
     - name: Set up JDK
       uses: actions/setup-java@v5
       with: 
