@@ -9,7 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@bpmn-io/form-js-viewer": "^1.6.0",
+    "@bpmn-io/form-js-viewer": "^2.0.0",
     "@tailwindcss/postcss": "^4.1.8",
     "next": "16.5.3",
     "react": "^19.0.0",
